@@ -4,7 +4,7 @@
   <xacro:macro name="eye" params="lr tY">
 
     
-    <link name="${lr}_upper_eye">
+    <link name="${lr}_eye">
       <collision>
         <origin xyz="0 0 ${eye_length/2.0}"
         		rpy="0 0 0" />
@@ -34,7 +34,7 @@
       </inertial>
     </link>
 
-    <gazebo reference="${lr}_upper_eye">
+    <gazebo reference="${lr}_eye">
       <mu1>1.0</mu1>
       <mu2>1.0</mu2>
       <kp>10000000.0</kp>
@@ -45,18 +45,53 @@
     </gazebo>
 
 
-    <joint name="${lr}_upper_eye_hinge" type="continuous">
+    <joint name="${lr}_eye_hinge" type="fixed">
       <parent link="head"/>
-      <child link="${lr}_upper_eye"/>
+      <child link="${lr}_eye"/>
       <origin 
         xyz = "${eye_X_Offset} ${-tY*(eye_Y_Offset)} ${eye_Z_Offset}"
         rpy = "0 0 ${eye_yaw_Offset}" />
-      <axis xyz="0 1 0" 
-      		  rpy="0 0 0" />
-      <dynamics damping="0.0" friction="0.1"/>
-      <limit effort="1000.0" velocity="0.5"/>
-      <joint_properties damping="0.0" friction="0.0"/>
     </joint>
+    
+    
+    <gazebo reference="${lr}_eye">
+      <sensor type="camera" name="camera_${lr}_eye">
+        <update_rate>10.0</update_rate>
+        <camera name="${lr}_eye_cam">
+  
+            <pose>0 0 0 0 0 0.0</pose>
+  
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <image>
+            <width>400</width>
+            <height>400</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.01</near>
+            <far>100</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <stddev>0.007</stddev>
+          </noise>
+        </camera>
+        <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+          <alwaysOn>true</alwaysOn>
+          <updateRate>0.0</updateRate>
+          <cameraName>stereo/${lr}</cameraName>
+          <imageTopicName>image_raw</imageTopicName>
+          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+          <frameName>${lr}_eye</frameName>
+          <hackBaseline>0.07</hackBaseline>
+          <distortionK1>0.0</distortionK1>
+          <distortionK2>0.0</distortionK2>
+          <distortionK3>0.0</distortionK3>
+          <distortionT1>0.0</distortionT1>
+          <distortionT2>0.0</distortionT2>
+        </plugin>
+      </sensor>
+    </gazebo>
 
   </xacro:macro>
 

@@ -8,13 +8,14 @@
 
 	<!-- Body properties -->
 	<xacro:property name="head_X_Size" value="0.01"/>
+	<!-- https://en.wikipedia.org/wiki/Pupillary_distance -->
 	<xacro:property name="head_Y_Size" value="0.064"/>
 	<xacro:property name="head_Z_Size" value="0.01"/>
     <xacro:property name="head_Mass_Percentage" value="0.5415"/>
 	<xacro:property name="headMass" value="${head_Mass_Percentage * Total_Weight}"/>
     <xacro:property name="head_X_Offset" value="0.0"/>
 	<xacro:property name="head_Y_Offset" value="0.0"/>
-	<xacro:property name="head_Z_Offset" value="1.248"/>
+	<xacro:property name="head_Z_Offset" value="0.248"/>
 
 	<!-- eyes Properties properties -->
 	<xacro:property name="eye_radius" value="${head_Z_Size}"/>
