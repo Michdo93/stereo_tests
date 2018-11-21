@@ -5,38 +5,38 @@
 
     <link name="world"/>
     
-    <link name='torso'>
+    <link name='head'>
       <inertial>
-        <origin xyz="0 0 ${Torso_Z_Size/2.0}"
+        <origin xyz="0 0 ${head_Z_Size/2.0}"
           rpy="0 0 0" />
-        <mass value="${TorsoMass}"/>
+        <mass value="${headMass}"/>
         <box_inertia
-          m="${TorsoMass}"
-          x="${Torso_X_Size}"
-          y="${Torso_Y_Size}"
-          z="${Torso_Z_Size}"/>
+          m="${headMass}"
+          x="${head_X_Size}"
+          y="${head_Y_Size}"
+          z="${head_Z_Size}"/>
       </inertial>
 
 
       <collision>
-        <origin xyz="0 0 ${Torso_Z_Size/2.0}"
+        <origin xyz="0 0 ${head_Z_Size/2.0}"
                 rpy="0 0 0" />
         <geometry>
-          <box size="${Torso_X_Size} ${Torso_Y_Size} ${Torso_Z_Size}"/>
+          <box size="${head_X_Size} ${head_Y_Size} ${head_Z_Size}"/>
         </geometry>
       </collision>
 
       <visual>
-        <origin xyz="0 0 ${Torso_Z_Size/2.0}"
+        <origin xyz="0 0 ${head_Z_Size/2.0}"
         		rpy="0 0 0" />
         <geometry>
-          <box size="${Torso_X_Size} ${Torso_Y_Size} ${Torso_Z_Size}"/>
+          <box size="${head_X_Size} ${head_Y_Size} ${head_Z_Size}"/>
         </geometry>
         <material name="red"/>
       </visual>
     </link>
     
-    <gazebo reference="torso">
+    <gazebo reference="head">
       <mu1>0.01</mu1>
       <mu2>0.01</mu2>
       <kp>100000.0</kp>
@@ -44,10 +44,10 @@
       <material>Gazebo/Red</material>
     </gazebo>
     
-    <joint name="torso_joint" type="fixed">
-      <origin rpy="0 0 0" xyz="${Torso_X_Offset} ${Torso_Y_Offset} ${Torso_Z_Offset}" />
+    <joint name="head_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="${head_X_Offset} ${head_Y_Offset} ${head_Z_Offset}" />
       <parent link="world" />
-      <child link="torso" />
+      <child link="head" />
     </joint>
     
   </xacro:macro>
