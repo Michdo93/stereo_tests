@@ -2,11 +2,11 @@
 
 <launch>
 
-    <arg name="x" default="0.6" />
+    <arg name="x" default="1.0" />
     <arg name="y" default="0.0" />
     <arg name="z" default="1.0" />
-    <arg name="yaw" default="0.0" />
-    <arg name="sdf_robot_file" value="$(find contact_robots_description)/models/CyrusKhan/model.sdf"/>
+    <arg name="yaw" default="0.7" />
+    <arg name="sdf_robot_file" value="$(find stereocam_test_description)/models/CyrusKhan/model.sdf"/>
     <arg name="robot_name" value="CyrusKhan" />
 
 

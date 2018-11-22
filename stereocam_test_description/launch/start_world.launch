@@ -18,9 +18,9 @@
 		<arg name="headless" value="$(arg headless)"/>
 	</include>
 
-	<!--
+	
 	<include file="$(find stereocam_test_description)/launch/spawn_cyruskhan.launch"/>
-	<include file="$(find stereocam_test_description)/launch/spawn_contact_robot.launch"/>
-	-->
+	<include file="$(find stereocam_test_description)/launch/spawn_stereo_robot.launch"/>
+	
 	
 </launch>

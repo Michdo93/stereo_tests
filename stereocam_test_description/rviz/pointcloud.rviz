@@ -7,7 +7,7 @@ Panels:
         - /Global Options1
         - /Status1
       Splitter Ratio: 0.5
-    Tree Height: 431
+    Tree Height: 366
   - Class: rviz/Selection
     Name: Selection
   - Class: rviz/Tool Properties
@@ -51,8 +51,8 @@ Visualization Manager:
     - Alpha: 1
       Autocompute Intensity Bounds: true
       Autocompute Value Bounds:
-        Max Value: 3.81238294
-        Min Value: 2.49630857
+        Max Value: 1.38897336
+        Min Value: 0.935746074
         Value: true
       Axis: Z
       Channel Name: intensity
@@ -138,7 +138,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 6.87692928
+      Distance: 5.32549381
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.0599999987
         Stereo Focal Distance: 1
@@ -153,10 +153,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.00999999978
-      Pitch: 0.330398232
+      Pitch: 0.295398235
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 0.840397179
+      Yaw: 0.81539768
     Saved: ~
 Window Geometry:
   Displays:
